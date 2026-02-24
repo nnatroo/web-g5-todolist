@@ -3,6 +3,7 @@ const todoInput = document.getElementById("todo-input");
 const todoList = document.getElementById("todo-list");
 
 let todos = JSON.parse(localStorage.getItem("todos")) || [];
+let dueDate=document.getElementById("due-date");
 
 const saveToLocalStorage = () => {
     localStorage.setItem("todos", JSON.stringify(todos));
@@ -13,7 +14,9 @@ const renderTodos = () => {
     todos.forEach((todo) => {
         const li = document.createElement("li");
         li.className = `todo-item ${todo.completed ? 'completed' : ''}`;
-        li.innerHTML = `<span>${todo.text}</span>
+        li.innerHTML =
+            `<span>${todo.text}</span>
+             <p>${todo.dueDate}</p>
         <div class="actions">
             <button class="btn-check" onclick="doneBtnClickHandler(${todo.id})">done</button>
             <button class="btn-delete" onclick="deleteBtnClickHandler(${todo.id})">remove</button>
@@ -51,6 +54,7 @@ todoForm.addEventListener("submit", (e) => {
     const newTodo = {
         id: Date.now(),
         text: inputValue,
+        dueDate: dueDate.value,
         completed: false
     }
     todos.push(newTodo);
