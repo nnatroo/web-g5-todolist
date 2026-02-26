@@ -7,7 +7,55 @@ let todos = JSON.parse(localStorage.getItem("todos")) || [];
 const saveToLocalStorage = () => {
     localStorage.setItem("todos", JSON.stringify(todos));
 }
+let input = document.getElementById("input");
+let addBtn = document.getElementById("addBtn");
+let list = document.getElementById("list");
 
+
+let dateInput = document.createElement("input");
+dateInput.type = "date";
+
+
+document.body.appendChild(dateInput);
+
+addBtn.addEventListener("click", function () {
+
+    let li = document.createElement("li");
+
+
+    let title = document.createElement("h3");
+    title.innerText = input.value;
+
+
+    let dateText = document.createElement("p");
+    dateText.innerText = "Due: " + dateInput.value;
+
+
+    let doneBtn = document.createElement("button");
+    doneBtn.innerText = "Done";
+
+    doneBtn.addEventListener("click", function () {
+        li.style.textDecoration = "line-through";
+    });
+
+
+    let removeBtn = document.createElement("button");
+    removeBtn.innerText = "Remove";
+
+    removeBtn.addEventListener("click", function () {
+        li.remove();
+    });
+
+    li.appendChild(title);
+    li.appendChild(dateText);
+    li.appendChild(doneBtn);
+    li.appendChild(removeBtn);
+
+    list.appendChild(li);
+
+    input.value = "";
+    dateInput.value = "";
+});
 const renderTodos = () => {
     todoList.innerHTML = "";
     todos.forEach((todo) => {

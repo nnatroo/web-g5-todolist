@@ -108,3 +108,29 @@ ul {
 
 .btn-check:hover { background-color: #218838; }
 .btn-delete:hover { background-color: #c82333; }
+.addBtn{
+display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top:18px;
+    left:10px;
+
+}
+label {
+    display: block;
+    font:
+            1rem "Fira Sans",
+            sans-serif;
+}
+
+input,
+label {
+    margin: 0.4rem 0;
+}
+.date{
+    width:200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
